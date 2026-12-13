@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (unreleased)
+
+- Voice-overs with `make_speech`, and files from your computer through `upload_link` (no key).
+- The ask-before-spending rule also covers `make_speech` and `studio_continue_ad`.
+
 ## 1.0.0 (2026-12-13)
 
 First release of the MartLLM extension for Gemini CLI. Needs Gemini CLI 0.32.0 or later.

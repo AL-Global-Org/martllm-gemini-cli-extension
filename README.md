@@ -42,7 +42,7 @@ and skips the browser. A key saved by `npx martllm init` or martllm.com/SKILL.md
 
 | Part | What it does |
 | --- | --- |
-| MCP server `martllm` (`https://api.martllm.com/mcp/connect`) | Signed in: make and edit pictures, start videos (up to 20 at once) and music, wait for them, see your library, brand kits and balance. |
+| MCP server `martllm` (`https://api.martllm.com/mcp/connect`) | Signed in: make and edit pictures (also from files on your computer), voice-overs, start videos (up to 20 at once) and music, wait for them, see your library, brand kits and balance. |
 | MCP server `martllm-prices` (`https://api.martllm.com/mcp/public`) | No account: list models with their prices, read a model's options, price a request without making anything. |
 | Commands | `/martllm:price`, `/martllm:models`, `/martllm:image`, `/martllm:video`, `/martllm:music`, `/martllm:balance`. |
 | `GEMINI.md` | Tells Gemini to price a request first, cap it at that price, wait for the file and save it in your folder. |

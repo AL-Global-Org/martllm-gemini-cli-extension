@@ -12,7 +12,7 @@ provider charged, and a request that fails is not billed.
   Use it for any price or "which model" question.
 - `martllm` (the user's account): the same three plus `generate_image`, `edit_image`,
   `start_video`, `start_videos` (up to 20 at once), `image_to_video`, `start_music`,
-  `get_job`, `wait_job`, `list_library`, `list_kits`, `balance`, the Ads Studio tools
+  `make_speech` (voice-overs), `upload_link` (send a file from this computer), `get_job`, `wait_job`, `list_library`, `list_kits`, `balance`, the Ads Studio tools
   (`studio_*`) and the Facebook ads tools (`meta_ads_*`).
 
 If a `martllm` tool is missing or answers that sign-in is needed, tell the user to type
@@ -22,7 +22,7 @@ Without signing in, prices still work through `martllm-prices`.
 ## How to make something
 
 1. **Pick the model.** Use the one the user named. Otherwise call `list_models` with `type`
-   (`image`, `video`, `music`) and a few words, and pick by price and what the user asked
+   (`image`, `video`, `music`, `speech`) and a few words, and pick by price and what the user asked
    for. `get_model` lists the options a model takes (length, resolution, shape).
 2. **Price it first.** Call `quote` with the exact request. Tell the user the price in
    dollars and wait for a yes before any tool that spends, unless they already said to go
@@ -34,7 +34,8 @@ Without signing in, prices still work through `martllm-prices`.
    50 seconds, up to 20 `job_ids` per call) until `done` is true. Several videos: start them
    with one `start_videos` call, then wait for all their `job_ids` in one `wait_job` call.
 5. **Save the files.** Result links expire. Download each one into the user's project with
-   `curl -fsSL -o <file> <url>` (for example `martllm/<short-name>.mp4`), then say where it is
+   `curl -fsSL -o <file> <url>` (for example `martllm/<short-name>.mp4`; take the extension from
+   the link or the answer's content type, a picture may be WebP), then say where it is
    and what it cost (`usage.cost_usd` or the job's cost).
 
 ## Rules
@@ -42,21 +43,18 @@ Without signing in, prices still work through `martllm-prices`.
 - Never start a paid request just to test something; `quote` is free.
 - Make and edit things only with the tools above, never with a shell command to the
   MartLLM API: the tools ask the user before they spend, a shell command does not.
-- `image_url` / `input_images` take an `https://` link or a `data:` URI, never a file
-  path. A picture made with MartLLM goes in by its result link (from this chat, or from
-  `list_library`). A picture on disk is too big for a `data:` URI unless it is tiny (under
-  about 30 KB). For a bigger one, if `MARTLLM_API_KEY` is set, upload it with
-  `curl -fsS -H "Authorization: Bearer $MARTLLM_API_KEY" -F file=@<path> https://api.martllm.com/v1/files`
-  and use the `url` it returns (kept 24 hours, 10 MB max); otherwise ask the user for an
-  `https://` link to the picture.
+- `image_url` / `input_images` take a link or a file id, never a file path. A picture made
+  with MartLLM goes in by its result link (from this chat, or from `list_library`). A file on
+  this computer: call `upload_link` (free), run `curl -sS -T <path> '<upload_url>'` (no key
+  needed, the link lasts 15 minutes) and pass the `id` it answers (`file_...`).
 - `balance` shows what the user can spend. At 0, send them to
   https://martllm.com/dashboard/account#add-credit.
 - Never print or store a MartLLM key (`ull_...`) in the chat, a file or a commit. Never
   `echo` or `cat` it: to see whether one is set, run
   `test -n "$MARTLLM_API_KEY" && echo "key is set" || echo "no key"`.
 
-Voice-overs (text to speech), turning a recording into text, 3D and chat models have no tool
-here: `quote` prices a voice-over, and the `martllm` skill shows the API call for each, sent
-with the user's key (`MARTLLM_API_KEY`), only after the user said yes to the price, with
-`max_cost` set. For API work in code (OpenAI-compatible base `https://api.martllm.com/v1`, Anthropic-compatible
-base `https://api.martllm.com`, key in `MARTLLM_API_KEY`), activate the `martllm` skill.
+Turning a recording into text, 3D and chat models have no tool here: the `martllm` skill
+shows the API call for each, sent with the user's key (`MARTLLM_API_KEY`), only after the user
+said yes to the price, with `max_cost` set. For API work in code (OpenAI-compatible base
+`https://api.martllm.com/v1`, Anthropic-compatible base `https://api.martllm.com`), activate the
+`martllm` skill.

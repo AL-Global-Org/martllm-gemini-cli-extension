@@ -1,6 +1,6 @@
 {
   "name": "martllm",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make pictures, videos, voice-overs and music from Gemini CLI with one prepaid MartLLM account, and price any request before you spend. The first time, press Allow in the browser (or set MARTLLM_API_KEY); prices work without an account.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
