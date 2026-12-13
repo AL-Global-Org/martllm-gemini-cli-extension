@@ -1,0 +1,6 @@
+description = "List MartLLM models with their prices, by kind and words, e.g. /martllm:models video seedance (no account needed)."
+prompt = """
+List MartLLM models that match: {{args}}
+
+Call `list_models` on the `martllm-prices` server. If the words name a kind (picture/image, video, music, voice/speech, chat), pass it as `type`; pass the other words as `search`. Show up to 15 models in a table: name, id, price (US dollars per the unit shown; chat per 1M tokens in and out) and the model's page link (`page_url`). Cheapest first. If nothing matches, try fewer words once, then say so.
+"""

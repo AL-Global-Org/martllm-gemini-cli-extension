@@ -1,0 +1,70 @@
+# MartLLM: the tools that spend from your MartLLM balance always ask you first,
+# in YOLO mode too (Gemini CLI's YOLO allow rule is in the default tier, below
+# extension rules). Read-only tools (prices, models, jobs, library, balance)
+# follow your normal Gemini CLI settings. Choosing "always allow" for a tool
+# in Gemini CLI still overrides this, as your own choice.
+# Keep both lists in step with the tools MartLLM's MCP server marks as spending.
+#
+# Two rules on purpose. Gemini CLI checks a tool call twice: once with the
+# server name ("martllm") and once, right before it runs, with the prefixed
+# server name ("mcp_martllm"). A rule that names the server only matches the
+# first check, so in YOLO mode the second check allowed the call without asking
+# (seen in Gemini CLI 0.73.0). The second rule names each tool by its full name
+# (mcp_martllm_<tool>) with no server, so it matches both checks.
+
+[[rule]]
+mcpName = "martllm"
+toolName = [
+  "generate_image",
+  "edit_image",
+  "start_video",
+  "start_videos",
+  "image_to_video",
+  "start_music",
+  "studio_chat",
+  "studio_make_avatar",
+  "studio_make_ad",
+  "studio_make_drama",
+  "studio_make_singing_ad",
+  "studio_fix_ad",
+  "studio_remake_ad",
+  "studio_run_skill",
+  "studio_save_style",
+  "studio_schedule_ads",
+  "studio_start_batch",
+  "studio_write_scripts",
+  "studio_approve_rule_item",
+  "meta_ads_upload",
+  "meta_ads_launch",
+]
+decision = "ask_user"
+priority = 900
+interactive = true
+
+[[rule]]
+toolName = [
+  "mcp_martllm_generate_image",
+  "mcp_martllm_edit_image",
+  "mcp_martllm_start_video",
+  "mcp_martllm_start_videos",
+  "mcp_martllm_image_to_video",
+  "mcp_martllm_start_music",
+  "mcp_martllm_studio_chat",
+  "mcp_martllm_studio_make_avatar",
+  "mcp_martllm_studio_make_ad",
+  "mcp_martllm_studio_make_drama",
+  "mcp_martllm_studio_make_singing_ad",
+  "mcp_martllm_studio_fix_ad",
+  "mcp_martllm_studio_remake_ad",
+  "mcp_martllm_studio_run_skill",
+  "mcp_martllm_studio_save_style",
+  "mcp_martllm_studio_schedule_ads",
+  "mcp_martllm_studio_start_batch",
+  "mcp_martllm_studio_write_scripts",
+  "mcp_martllm_studio_approve_rule_item",
+  "mcp_martllm_meta_ads_upload",
+  "mcp_martllm_meta_ads_launch",
+]
+decision = "ask_user"
+priority = 900
+interactive = true

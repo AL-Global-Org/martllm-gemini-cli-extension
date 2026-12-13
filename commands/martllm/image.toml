@@ -1,0 +1,12 @@
+description = "Make a picture with MartLLM and save it in this folder, e.g. /martllm:image a red sneaker on white, 4 pictures."
+prompt = """
+Make picture(s) with MartLLM for this request: {{args}}
+
+1. Use the model the user named. If none, call `list_models` with `type` image and pick a good, well-priced model for the request (Nano Banana or Seedream are good defaults).
+2. Call `quote` with the exact request (prompt, `n`, `size` or `aspect_ratio`). Tell the user the model and the price in US dollars and ask for a yes before spending, unless the request already says to go ahead.
+3. Call `generate_image` on the `martllm` server with the corrected request from `quote` and `max_cost` set to the quote's `max_cost_usd`. If the user gave a picture to change, use `edit_image` with an editing model instead.
+4. Download every result link into `martllm/` in the current folder with `curl -fsSL -o <file> <url>`, using short file names from the prompt.
+5. Reply with the saved file paths and what it cost (`usage.cost_usd`).
+
+If the `martllm` server asks for sign-in, tell the user to type `/mcp auth martllm` and sign in, then run this again. If the balance is too low, send them to https://martllm.com/dashboard/account#add-credit.
+"""

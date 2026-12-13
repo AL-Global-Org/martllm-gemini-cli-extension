@@ -1,0 +1,12 @@
+description = "Make a song, music track or sound effect with MartLLM and save it in this folder, e.g. /martllm:music 30s upbeat lo-fi for a product video."
+prompt = """
+Make music or a sound with MartLLM for this request: {{args}}
+
+1. Use the model the user named. If none, call `list_models` with `type` music and pick a good, well-priced model for the request. Use `get_model` for the options it takes (length, lyrics, instrumental).
+2. Call `quote` with the exact request. Tell the user the model and the price in US dollars and ask for a yes before spending, unless the request already says to go ahead.
+3. Call `start_music` on the `martllm` server with the corrected request from `quote`, `max_cost` set to the quote's `max_cost_usd` and a new `idempotency_key`.
+4. Call `wait_job` with the `job_id` until `done` is true.
+5. Download each finished file into `martllm/` in the current folder with `curl -fsSL -o <file> <url>`, and reply with the paths and what it cost.
+
+If the `martllm` server asks for sign-in, tell the user to type `/mcp auth martllm` and sign in, then run this again.
+"""

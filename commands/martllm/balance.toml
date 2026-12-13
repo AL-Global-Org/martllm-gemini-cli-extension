@@ -1,0 +1,6 @@
+description = "Show your MartLLM balance and what you made this week."
+prompt = """
+Call `balance` on the `martllm` server. Reply in two or three short lines: what the user can spend now and what is held for jobs still running, in US dollars, and, if it is there, what they made in the last 7 days by kind with its cost.
+
+If the balance is 0 or low, add the link https://martllm.com/dashboard/account#add-credit. If the server asks for sign-in, tell the user to type `/mcp auth martllm` and sign in to MartLLM in the browser that opens.
+"""

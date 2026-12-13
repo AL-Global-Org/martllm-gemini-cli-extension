@@ -1,0 +1,12 @@
+description = "Price a picture, video, music or voice-over request on MartLLM without making anything (no account needed)."
+prompt = """
+Price this request on MartLLM. Do not make anything and do not spend.
+
+Request: {{args}}
+
+1. If no model is named, call `list_models` on the `martllm-prices` server with the right `type` (image, video, music or speech) and a few words from the request, and pick the 3 cheapest models that fit. If a model is named, use it.
+2. For each model, call `quote` on `martllm-prices` with the request as asked (prompt, length in `duration_seconds`, `resolution`, `aspect_ratio`, number of pictures in `n`). Use `get_model` first if you need the option names.
+3. Answer with a short table: model, settings, price in US dollars (`cost_usd`) and the most it can cost (`max_cost_usd`), and each model's page link (`page_url`). Say in one line which one you'd pick and why.
+
+If the request is empty, ask what the user wants to make.
+"""

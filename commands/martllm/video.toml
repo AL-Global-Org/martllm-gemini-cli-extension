@@ -1,0 +1,14 @@
+description = "Make a video with MartLLM and save it in this folder, e.g. /martllm:video 5s Seedance 2.5 clip of a cat surfing at sunset."
+prompt = """
+Make a video with MartLLM for this request: {{args}}
+
+1. Use the model the user named. If none, call `list_models` with `type` video and pick a good, well-priced model for the request. Use `get_model` for the lengths, resolutions and shapes it takes.
+2. If the request gives a picture to start from, put it in `image_url` (an https link or a `data:` URI). To make the first frame too, use `image_to_video`.
+3. Call `quote` with the exact request (prompt, `duration_seconds`, `resolution`, `aspect_ratio`). Tell the user the model, settings and price in US dollars and ask for a yes before spending, unless the request already says to go ahead.
+4. Call `start_video` on the `martllm` server with the corrected request from `quote`, `max_cost` set to the quote's `max_cost_usd` and a new `idempotency_key`. For several videos, use one `start_videos` call instead.
+5. Call `wait_job` with the `job_id` (or all `job_ids`) until `done` is true, telling the user how far it is between calls. A failed video costs nothing: say why it failed and offer another model.
+6. Download each finished video into `martllm/` in the current folder with `curl -fsSL -o <file> <url>`.
+7. Reply with the saved file paths and what each cost.
+
+If the `martllm` server asks for sign-in, tell the user to type `/mcp auth martllm` and sign in, then run this again. If the balance is too low, send them to https://martllm.com/dashboard/account#add-credit.
+"""
