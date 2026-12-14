@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.1 (unreleased)
+## 1.0.2 (2026-12-14)
+
+- The repository moved to https://github.com/AL-Global-Org/martllm-gemini-cli-extension (old links redirect). Install lines
+  and links point there.
+
+## 1.0.1 (2026-12-13)
 
 - Voice-overs with `make_speech`, and files from your computer through `upload_link` (no key).
 - The ask-before-spending rule also covers `make_speech` and `studio_continue_ad`.

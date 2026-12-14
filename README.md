@@ -3,7 +3,7 @@
 # MartLLM for Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/al-global-tech/martllm-gemini-cli-extension --consent
+gemini extensions install https://github.com/AL-Global-Org/martllm-gemini-cli-extension --consent
 ```
 
 Then start `gemini` and ask: "make a 5-second video of a cat surfing at sunset".
