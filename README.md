@@ -68,7 +68,7 @@ paid tools run without asking until you quit, so pick it only if you want that.
 
 ### Costs
 
-MartLLM is prepaid. Each request costs what its provider charged for it, and the price is shown before
+MartLLM is prepaid. Each request costs the price of the offer that served it, and the price is shown before
 anything is made; a request that fails is not billed. Adding credit by card costs 5.5% + $0.50.
 Requests sent through MartLLM are served by third-party providers. Gemini CLI itself and your Gemini
 plan are separate from MartLLM.

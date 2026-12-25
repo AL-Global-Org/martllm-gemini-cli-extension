@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 (2026-12-25)
+
+- MartLLM no longer sells Claude models or OpenAI's GPT chat models, so nothing here names them as a choice.
+- The skill sets every Claude Code model variable, so no request asks for a model that is not sold.
+
 ## 1.0.2 (2026-12-14)
 
 - The repository moved to https://github.com/AL-Global-Org/martllm-gemini-cli-extension (old links redirect). Install lines

@@ -3,8 +3,8 @@
 MartLLM is one prepaid account for AI pictures, video, voice-overs, music and 3D models
 (Seedance, Kling, Veo, Nano Banana, Seedream and many more). Use it whenever the user asks
 to make or edit a picture, photo, video, voice-over, song or sound, even when they don't name
-MartLLM or a model. Requests are served by third-party providers; a request costs what its
-provider charged, and a request that fails is not billed.
+MartLLM or a model. Requests are served by third-party providers; a request costs the price of
+the offer that served it, and a request that fails is not billed.
 
 ## Two MCP servers
 
